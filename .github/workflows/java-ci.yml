@@ -1,0 +1,31 @@
+name: Java CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Compile source files
+        run: javac -d out src/main/java/comp1721/cwk2/*.java
+
+      - name: Compile smoke tests
+        run: javac -cp out -d out_test src/test/java/comp1721/cwk2/PokerHandSmokeTest.java
+
+      - name: Run smoke tests
+        run: java -cp out:out_test comp1721.cwk2.PokerHandSmokeTest
+
+      - name: Run simulator sample
+        run: java -cp out comp1721.cwk2.PokerStats poker.log 10

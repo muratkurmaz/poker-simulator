@@ -1,0 +1,11 @@
+Example output from running a small simulation:
+
+50 hands dealt
+
+P(Pair)            = 44.000%
+P(Two Pair)        =  8.000%
+P(Three of a Kind) =  4.000%
+P(Straight)        =  0.000%
+P(Flush)           =  0.000%
+P(Full House)      =  0.000%
+P(Four of a Kind)  =  0.000%
